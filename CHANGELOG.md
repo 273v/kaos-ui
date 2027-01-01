@@ -5,6 +5,23 @@ All notable changes to `kaos-ui` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Security
+
+- Require `pydantic-settings>=2.14.2` (CVE-2026-58203).
+- `web:spa` template: raise frontend minimums past versions with published
+  advisories (`vite`, `vitest`, `happy-dom`, `zod`) and override three exact
+  pins inside the development-only OpenAPI code generator (`js-yaml`,
+  `cross-spawn`, `semver`).
+- `web:spa` template: require `python-multipart>=0.0.31`.
+- Update the Python and pnpm lock files, including both chat examples.
+
+### Fixed
+
+- `single-user-chat` backend: remove a `readme` path outside the project,
+  which current `hatchling` rejects, so the example installs again.
+
 ## [0.1.0a16] - 2026-06-23
 
 ### Changed

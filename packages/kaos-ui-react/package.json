@@ -73,20 +73,20 @@
     }
   },
   "dependencies": {
-    "eventsource-parser": "^3.1.0",
-    "lucide-react": "^1.17.0",
-    "markdown-it": "^14.2.0"
+    "eventsource-parser": "^4.1.4",
+    "lucide-react": "^1.96.0",
+    "markdown-it": "^15.2.2"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.16",
-    "@tanstack/react-query": "5.100.14",
-    "@types/markdown-it": "^14.1.2",
-    "@types/react": "^19.2.15",
-    "@types/react-dom": "^19.2.3",
-    "react": "19.2.6",
-    "react-dom": "19.2.6",
-    "tailwindcss": "4.3.0",
-    "tsup": "^8.5.1",
+    "@biomejs/biome": "^2.6.12",
+    "@tanstack/react-query": "5.109.0",
+    "@types/markdown-it": "^14.2.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.5",
+    "tsup": "^9.0.0",
     "typescript": "^6.0.3"
   },
   "publishConfig": {

@@ -170,7 +170,7 @@ def _parse_sync(temp_path: Path, ext: str) -> Any:
     detected_group: str | None = None
     detected_mime: str = ""
     try:
-        from kaos_nlp_core.content_type import detect  # ty: ignore[unresolved-import]
+        from kaos_nlp_core.content_type import detect  # ty: ignore[import-not-found]
 
         result = detect(temp_path.read_bytes())
         detected_group = result.group
@@ -202,15 +202,15 @@ def _parse_sync(temp_path: Path, ext: str) -> Any:
                 detected_mime,
             )
         if detected_group == "pdf":
-            from kaos_pdf import extract_pdf  # ty: ignore[unresolved-import]
+            from kaos_pdf import extract_pdf  # ty: ignore[import-not-found]
 
             return extract_pdf(temp_path)
         if detected_group == "office-docx":
-            from kaos_office import parse_docx  # ty: ignore[unresolved-import]
+            from kaos_office import parse_docx  # ty: ignore[import-not-found]
 
             return parse_docx(temp_path)
         if detected_group == "office-pptx":
-            from kaos_office import parse_pptx  # ty: ignore[unresolved-import]
+            from kaos_office import parse_pptx  # ty: ignore[import-not-found]
 
             return parse_pptx(temp_path)
 
@@ -237,15 +237,15 @@ def _parse_sync(temp_path: Path, ext: str) -> Any:
 
     # 4. Detection unavailable → extension fallback (legacy path).
     if ext == ".pdf":
-        from kaos_pdf import extract_pdf  # ty: ignore[unresolved-import]
+        from kaos_pdf import extract_pdf  # ty: ignore[import-not-found]
 
         return extract_pdf(temp_path)
     if ext == ".docx":
-        from kaos_office import parse_docx  # ty: ignore[unresolved-import]
+        from kaos_office import parse_docx  # ty: ignore[import-not-found]
 
         return parse_docx(temp_path)
     if ext == ".pptx":
-        from kaos_office import parse_pptx  # ty: ignore[unresolved-import]
+        from kaos_office import parse_pptx  # ty: ignore[import-not-found]
 
         return parse_pptx(temp_path)
     raise UploadValidationError(
@@ -273,7 +273,7 @@ async def _enrich_parsed_doc(
     corresponding field null; the upload still succeeds.
     """
     try:
-        from kaos_content import serialize_markdown  # ty: ignore[unresolved-import]
+        from kaos_content import serialize_markdown  # ty: ignore[import-not-found]
 
         text = serialize_markdown(parsed_doc)
     except Exception as exc:
@@ -288,7 +288,7 @@ async def _enrich_parsed_doc(
 
     token_count: int | None = None
     try:
-        from kaos_nlp_core.tokenizer import Tokenizer  # ty: ignore[unresolved-import]
+        from kaos_nlp_core.tokenizer import Tokenizer  # ty: ignore[import-not-found]
 
         token_count = len(Tokenizer().tokenize(text))
     except Exception as exc:
@@ -303,7 +303,7 @@ async def _enrich_parsed_doc(
     summary: str | None = None
     if summarizer_model is not None:
         try:
-            from kaos_llm_core.starter import summarize  # ty: ignore[unresolved-import]
+            from kaos_llm_core.starter import summarize  # ty: ignore[import-not-found]
 
             body = text if len(text) <= summary_input_cap_chars else text[:summary_input_cap_chars]
             if len(text) > summary_input_cap_chars:
@@ -540,7 +540,7 @@ async def render_session_corpus_markdown(
         return ""
 
     try:
-        from kaos_content import (  # ty: ignore[unresolved-import]
+        from kaos_content import (  # ty: ignore[import-not-found]
             ContentDocument,
             serialize_markdown,
         )
@@ -628,7 +628,7 @@ async def backfill_session_files(
     change). Pass ``filename`` to scope to a single file.
     """
     try:
-        from kaos_content import ContentDocument  # ty: ignore[unresolved-import]
+        from kaos_content import ContentDocument  # ty: ignore[import-not-found]
     except ImportError:
         logger.warning("kaos_content not importable; cannot backfill")
         return 0

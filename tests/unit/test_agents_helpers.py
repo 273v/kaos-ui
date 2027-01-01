@@ -73,7 +73,7 @@ def test_no_tools_pattern_is_unmatchable_glob() -> None:
 
 def test_install_tool_bridge_runtime_patch_is_idempotent() -> None:
     install_tool_bridge_runtime_patch()
-    from kaos_agents.actions import tool_bridge  # ty: ignore[unresolved-import]
+    from kaos_agents.actions import tool_bridge  # ty: ignore[import-not-found]
 
     assert tool_bridge._kaos_ui_patched is True
     # Calling again must not break the function.
@@ -142,7 +142,7 @@ def test_tool_group_prefix_table_is_well_formed() -> None:
 def test_register_kaos_tool_groups_partitions_kaos_core_tools(tmp_path: Path) -> None:
     """A runtime with only kaos-core registered should land its vfs +
     artifact tools in the ``vfs`` group and no others."""
-    from kaos_agents.registry import default_tool_group_registry  # ty: ignore[unresolved-import]
+    from kaos_agents.registry import default_tool_group_registry  # ty: ignore[import-not-found]
 
     default_tool_group_registry.clear()  # isolate from prior state
     runtime, _ = build_chat_runtime(
@@ -172,7 +172,7 @@ def test_register_kaos_tool_groups_partitions_kaos_core_tools(tmp_path: Path) ->
 def test_register_kaos_tool_groups_is_idempotent(tmp_path: Path) -> None:
     """Re-running picks up newly-registered tools and never raises on
     name collision (force=True path)."""
-    from kaos_agents.registry import default_tool_group_registry  # ty: ignore[unresolved-import]
+    from kaos_agents.registry import default_tool_group_registry  # ty: ignore[import-not-found]
 
     default_tool_group_registry.clear()
     runtime, _ = build_chat_runtime(
@@ -190,7 +190,7 @@ def test_register_kaos_tool_groups_groups_documents(tmp_path: Path) -> None:
     """kaos-pdf / kaos-office-parse / kaos-content all land in the
     same `documents` group, so user-facing `enable documents` is a
     single decision."""
-    from kaos_agents.registry import default_tool_group_registry  # ty: ignore[unresolved-import]
+    from kaos_agents.registry import default_tool_group_registry  # ty: ignore[import-not-found]
 
     default_tool_group_registry.clear()
     runtime, names = build_chat_runtime(

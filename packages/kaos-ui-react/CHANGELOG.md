@@ -6,6 +6,11 @@ All notable changes to this package are documented here. Format follows
 
 ## [Unreleased]
 
+### Security
+
+- Require `markdown-it` 15 (was `^14.2.0`), which fixes several denial of
+  service advisories. `eventsource-parser` moves to 4.x.
+
 ## [0.1.0-alpha.10] — 2026-05-26
 
 Adds the `<VfsExplorer>` component + `useSessionVfs` hook + `vfs.ts`
