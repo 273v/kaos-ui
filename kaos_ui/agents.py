@@ -106,36 +106,36 @@ def build_chat_runtime(
         # them as deps; consuming apps install whichever they want.
         # ImportError is suppressed so a slim deployment still works.
         with contextlib.suppress(ImportError):
-            from kaos_pdf import register_pdf_tools  # ty: ignore[unresolved-import]
+            from kaos_pdf import register_pdf_tools  # ty: ignore[import-not-found]
 
             total += register_pdf_tools(runtime)
         with contextlib.suppress(ImportError):
-            from kaos_office import register_office_tools  # ty: ignore[unresolved-import]
+            from kaos_office import register_office_tools  # ty: ignore[import-not-found]
 
             total += register_office_tools(runtime)
         with contextlib.suppress(ImportError):
-            from kaos_content.tools import register_content_tools  # ty: ignore[unresolved-import]
+            from kaos_content.tools import register_content_tools  # ty: ignore[import-not-found]
 
             total += register_content_tools(runtime)
         # kaos-web — search, fetch, page-links, page-tables. Wires up
         # the search→load→links→navigate multi-step research loop.
         # Browser/crawl/domain tools come via register_web_all_tools.
         with contextlib.suppress(ImportError):
-            from kaos_web import register_web_all_tools  # ty: ignore[unresolved-import]
+            from kaos_web import register_web_all_tools  # ty: ignore[import-not-found]
 
             total += register_web_all_tools(runtime)
         # kaos-llm-core — typed LLM programs (Call, ReAct, RAG,
         # extraction) exposed as MCP tools. Lets the agent compose
         # smaller LLM calls inside a turn (e.g. corpus-filter, synthesize).
         with contextlib.suppress(ImportError):
-            from kaos_llm_core.integrations.mcp.registration import (  # ty: ignore[unresolved-import]
+            from kaos_llm_core.integrations.mcp.registration import (  # ty: ignore[import-not-found]
                 register_llm_core_tools,
             )
 
             total += register_llm_core_tools(runtime)
         # kaos-graph — RDF / SPARQL / graph algorithms.
         with contextlib.suppress(ImportError):
-            from kaos_graph.tools import (  # ty: ignore[unresolved-import]
+            from kaos_graph.tools import (  # ty: ignore[import-not-found]
                 register_graph_tools,
             )
 
@@ -143,7 +143,7 @@ def build_chat_runtime(
         # kaos-agents — its own agent / memory / extraction / graph
         # MCP tools (kaos-agent-chat, kaos-agent-findings, etc).
         with contextlib.suppress(ImportError):
-            from kaos_agents.tools.registry import (  # ty: ignore[unresolved-import]
+            from kaos_agents.tools.registry import (  # ty: ignore[import-not-found]
                 register_agent_tools,
             )
 
@@ -170,7 +170,7 @@ def install_tool_bridge_runtime_patch() -> None:
     ``install_bridge_patch=False`` to :func:`build_chat_runtime` and
     delete this function from their codebase.
     """
-    from kaos_agents.actions import tool_bridge  # ty: ignore[unresolved-import]
+    from kaos_agents.actions import tool_bridge  # ty: ignore[import-not-found]
     from kaos_core.base.context import KaosContext
 
     if getattr(tool_bridge, "_kaos_ui_patched", False):
@@ -188,7 +188,7 @@ def install_tool_bridge_runtime_patch() -> None:
 
     # Also patch the symbol that runner.py imported into its namespace.
     try:
-        import kaos_agents.runtime.runner as runner_mod  # ty: ignore[unresolved-import]
+        import kaos_agents.runtime.runner as runner_mod  # ty: ignore[import-not-found]
     except ImportError:
         return
     if hasattr(runner_mod, "bridge_runtime_tools"):
@@ -386,10 +386,10 @@ def register_kaos_tool_groups(runtime: KaosRuntime) -> dict[str, int]:
         partition matched what they expected.
     """
     try:
-        from kaos_agents.registry import (  # ty: ignore[unresolved-import]
+        from kaos_agents.registry import (  # ty: ignore[import-not-found]
             default_tool_group_registry,
         )
-        from kaos_agents.types import ToolGroup  # ty: ignore[unresolved-import]
+        from kaos_agents.types import ToolGroup  # ty: ignore[import-not-found]
     except ImportError:
         # kaos-agents not installed — caller is using kaos_ui.agents for
         # other helpers (eg. build_chat_runtime) but doesn't want the

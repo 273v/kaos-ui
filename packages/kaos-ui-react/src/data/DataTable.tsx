@@ -41,15 +41,7 @@ import { useMemo, useState } from "react";
 
 /** Cell-type discriminator — drives alignment, formatting, font. */
 export type ColumnKind =
-  | "text"
-  | "number"
-  | "currency"
-  | "percent"
-  | "date"
-  | "code"
-  | "badge"
-  | "link"
-  | "custom";
+  "text" | "number" | "currency" | "percent" | "date" | "code" | "badge" | "link" | "custom";
 
 export interface Column<Row> {
   /** Stable key — corresponds to the row property to read. */

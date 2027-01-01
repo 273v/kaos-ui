@@ -30,7 +30,7 @@ single-user-chat reference SPA. See roadmap §B1.2.
 from __future__ import annotations
 
 import asyncio
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 
 # Module-level dict from session_id → asyncio.Lock. Entries are
@@ -85,7 +85,7 @@ def is_session_running(session_id: str) -> bool:
 
 
 @asynccontextmanager
-async def session_lock(session_id: str) -> AsyncIterator[None]:
+async def session_lock(session_id: str) -> AsyncGenerator[None]:
     """Async context manager — acquires the lock for the duration of
     the ``async with`` block. Use ``is_session_running`` first to
     decide whether to enter at all (the SSE handler can't ``async

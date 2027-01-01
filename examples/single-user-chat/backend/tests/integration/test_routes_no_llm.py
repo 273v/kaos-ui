@@ -30,7 +30,7 @@ def test_auth_gate_on_extension_routes(app):
     """
     from fastapi.testclient import TestClient
 
-    from tests.conftest import TEST_TOKEN  # ty: ignore[unresolved-import]
+    from tests.conftest import TEST_TOKEN  # ty: ignore[missing-module-member]
 
     # No-auth client — fresh, no preset Authorization header.
     bare = TestClient(app)

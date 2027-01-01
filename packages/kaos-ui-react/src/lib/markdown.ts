@@ -34,7 +34,7 @@ md.validateLink = (url: string): boolean => {
 md.renderer.rules.link_open = (tokens, idx, options, _env, self) => {
   const token = tokens[idx];
   if (!token) return self.renderToken(tokens, idx, options);
-  const href = token.attrGet("href") ?? "";
+  const href = String(token.attrGet("href") ?? "");
   if (href.startsWith("http")) {
     token.attrSet("target", "_blank");
     token.attrSet("rel", "noopener noreferrer");
